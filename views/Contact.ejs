@@ -1,0 +1,105 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Tickets Booking Online - Contact Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body class="bg-[#1a1a1a] font-sans text-white flex flex-col min-h-screen">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content container -->
+  <main class="max-w-4xl mx-auto mt-6 px-4 flex-grow">
+    <h2 class="text-yellow-400 text-xl font-bold mb-6">Contact Us</h2>
+    <article class="bg-[#7a2a00] rounded-md p-6 shadow-lg">
+      <form class="space-y-4" action="/Contact" method="POST" novalidate id="contactForm">
+       
+        <div>
+          <label
+            class="block text-yellow-400 font-semibold mb-1"
+            for="subject"
+            >Subject</label
+          >
+          <input
+            class="w-full rounded-sm px-3 py-2 text-black focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            id="subject"
+            name="subject"
+            required
+            type="text"
+          />
+        </div>
+        <div>
+          <label
+            class="block text-yellow-400 font-semibold mb-1"
+            for="message"
+            >Message</label
+          >
+          <textarea
+            class="w-full rounded-sm px-3 py-2 text-black focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            id="message"
+            name="message"
+            required
+            rows="5"
+          ></textarea>
+        </div>
+        <button
+          class="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-6 py-2 rounded transition focus:outline-none focus:ring-2 focus:ring-yellow-400"
+          type="submit"
+        >
+          Send Message
+        </button>
+      </form>
+
+       <div id="formMessage" class="mt-4 text-center text-yellow-300 font-semibold"></div>
+      <div class="mt-6 space-y-4">
+        <div class="bg-yellow-700 rounded p-4 text-black font-semibold">
+          <i class="fas fa-info-circle mr-2"></i> Our customer support is available 24/7.
+        </div>
+        <div class="bg-yellow-700 rounded p-4 text-black font-semibold">
+          <i class="fas fa-phone-alt mr-2"></i> Call us at: +91 7800396018
+        </div>
+        <div class="bg-yellow-700 rounded p-4 text-black font-semibold">
+          <i class="fas fa-envelope mr-2"></i> Email: khanrehanamir786@gmail.com
+        </div>
+        <div class="bg-yellow-700 rounded p-4 text-black font-semibold">
+          <i class="fas fa-map-marker-alt mr-2"></i> Address: Banjarepur(222142),Murki,Kerakat,Jaunpur,Uttar Pradesh,India
+        </div>
+      
+
+    </div>
+    </div>
+      <div id="formMessage" class="mt-4 text-center text-yellow-300 font-semibold"></div>
+      <section id="messagesSection" class="mt-8 max-h-96 overflow-y-auto space-y-6">
+        <h3 class="text-yellow-400 text-lg font-bold mb-4">Sent Messages</h3>
+        <div class="space-y-4">
+         <%for(let message of messages){%>
+          <article class="bg-yellow-700 rounded p-4 text-black shadow">
+            <header class="flex justify-between items-center mb-2">
+              <h4 class="font-semibold"><%=message.name%></h4>
+              <time datetime="2024-06-01T10:15:00" class="text-xs italic"><%=new Date(message.date).toISOString().split('T')[0]%></time>
+            </header>
+            <p class="mb-1"><strong>Email:</strong> <%=message.email%></p>
+            <p class="mb-1"><strong>Subject:</strong> <%=message.subject%></p>
+            <p><%=message.message%></p>
+          </article>
+          <%}%>
+          
+        </div>
+      </section>
+    </article>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-900 mt-8">
+    <div
+      class="max-w-7xl mx-auto px-4 py-4 text-center text-gray-400 text-xs select-none"
+    >
+      © 2024 Tickets Booking Online. All rights reserved.
+    </div>
+  </footer>
+  
+</body>
+</html>

@@ -1,0 +1,274 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tickets Booking Online - Movie Details &amp; Seat Selection
+  </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Roboto', sans-serif;
+    }
+  </style>
+ </head>
+ <body class="bg-[#1a1a1a] font-sans text-white flex flex-col min-h-screen">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content -->
+  <main class="max-w-5xl mx-auto mt-6 px-4 flex-grow">
+   <form action="/Movies/<%=movie._id%>" aria-label="Movie ticket booking form" class="bg-[#7a2a00] rounded-md p-6 flex flex-col md:flex-row gap-6" method="post">
+    <!-- Movie poster -->
+    <img alt="<%=movie.description%>" height="300" src=" <%=movie.movieImage%>" width="300"/>
+    <!-- Movie details and selections -->
+    <div class="flex-1 flex flex-col">
+     <h2 class="text-yellow-400 text-2xl font-bold mb-3">
+     <%=movie.title%>
+     </h2>
+     <p class="text-white text-sm mb-4">
+      <%=movie.description%>
+     </p>
+     <ul aria-label="Movie details" class="text-white text-sm mb-6 space-y-1">
+      <li>
+       <span class="font-semibold">
+        Genre:
+       </span>
+      <%=movie.genre%>
+      </li>
+      <li>
+       <span class="font-semibold">
+        Duration:
+       </span>
+       <%=movie.duration%>
+      </li>
+      <li>
+       <span class="font-semibold">
+        Rating:
+       </span>
+       PG
+      </li>
+      <li>
+       <span class="font-semibold">
+        Release Date:
+       </span>
+       <%=movie.releaseDate%>
+      </li>
+     </ul>
+     <!-- Showtime selection -->
+     <div class="mb-6">
+      <label class="block mb-2 font-semibold text-yellow-400" for="showtime">
+       Select Show Time
+      </label>
+      <select aria-describedby="showtimeHelp" aria-required="true" class="w-full rounded-sm text-black px-3 py-2" id="showtime" name="showtime" required="">
+       <option disabled="" selected="" value="">
+        Choose a time
+       </option>
+       <option value="12:00pm">
+        12:00 PM
+       </option>
+       <option value="03:00pm">
+        03:00 PM
+       </option>
+       <option value="06:00pm">
+        06:00 PM
+       </option>
+       <option value="09:00pm">
+        09:00 PM
+       </option>
+      </select>
+      <p class="text-[10px] text-yellow-300 mt-1" id="showtimeHelp">
+       Please select your preferred showtime.
+      </p>
+     </div>
+     <!-- Date selection -->
+     <div class="mb-6">
+      <label class="block mb-2 font-semibold text-yellow-400" for="showdate">
+       Select Date
+      </label>
+      <input aria-describedby="dateHelp" aria-required="true" class="w-full rounded-sm text-black px-3 py-2" id="showdate" name="showdate" required="" type="date" min="2024-01-01" max="2030-12-31" value=""/>
+      <p class="text-[10px] text-yellow-300 mt-1" id="dateHelp">
+       Please select the date of your show.
+      </p>
+     </div>
+     
+     <!-- Theater selection -->
+     <div class="mb-6">
+      <label class="block mb-2 font-semibold text-yellow-400" for="theater">
+       Select Theater
+      </label>
+      <select aria-describedby="theaterHelp" aria-required="true" class="w-full rounded-sm text-black px-3 py-2" id="theater" name="theater" required="">
+       <option disabled="" selected="" value="">
+        Choose a theater
+       </option>
+       <option value="imax-visakhapatnam">
+        IMAX Visakhapatnam
+       </option>
+       <option value="pvr-hyderabad">
+        PVR Cinemas Hyderabad
+       </option>
+       <option value="inox-chennai">
+        INOX Chennai
+       </option>
+       <option value=" Cinepolis Mumbai">
+         Cinepolis Mumbai
+       </option>
+       <option value="Carnival Cinemas Delhi">
+       Carnival Cinemas Delhi
+       </option>
+       <option value="Sathyam Cinemas Chennai">
+        Sathyam Cinemas Chennai
+       </option>
+       <option value="CineMAX Bangalore">
+        CineMAX Bangalore
+       </option>
+       <option value="Big Cinemas Kolkata">
+        Big Cinemas Kolkata
+       </option>
+       <option value="Rajhans Cinemas Ahmedabad">
+        Rajhans Cinemas Ahmedabad
+       </option>
+      </select>
+      <p class="text-[10px] text-yellow-300 mt-1" id="theaterHelp">
+       Please select your preferred theater.
+      </p>
+     </div>
+     <!-- Seat selection legend -->
+     <div aria-label="Seat selection legend" class="flex justify-center gap-6 mb-4 text-[10px] text-gray-300 select-none flex-wrap">
+      <div class="flex items-center gap-1">
+       <div class="w-4 h-4 rounded bg-gray-700 border border-gray-600"></div>
+       <span>Available Seats</span>
+      </div>
+      <div class="flex items-center gap-1">
+       <div class="w-4 h-4 rounded bg-yellow-500 border border-yellow-600"></div>
+       <span>Booked Seats</span>
+      </div>
+      <div class="flex items-center gap-1">
+       <div class="w-4 h-4 rounded bg-green-600 border border-green-700"></div>
+       <span>Your Selection</span>
+      </div>
+      <div class="flex items-center gap-1">
+       <div class="w-4 h-4 rounded bg-[#7a2a00] border border-[#7a2a00]"></div>
+       <span>Unavailable Seats</span>
+      </div>
+     </div>
+     <!-- Seat layout -->
+     <div class="text-center text-[11px] font-semibold mb-2">
+      Class1 Rs.100.00
+     </div>
+     <div aria-label="Seat columns" class="flex justify-center gap-2 text-[10px] font-semibold select-none mb-2">
+      <span>A</span>
+      <span>B</span>
+      <span>C</span>
+      <span>D</span>
+      <span>E</span>
+     </div>
+     <div aria-label="Seat selection grid" class="flex justify-center gap-1 mb-6 flex-wrap" role="group">
+      <div aria-label="Row A" class="flex flex-col gap-1" role="row">
+       <span aria-hidden="true" class="text-[10px] font-semibold">A</span>
+       <button aria-label="Seat A1" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="A1"></button>
+       <button aria-label="Seat A2" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="A2"></button>
+       <button aria-label="Seat A3" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="A3"></button>
+       <button aria-label="Seat A4" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="A4"></button>
+       <button aria-label="Seat A5" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="A5"></button>
+       <span aria-hidden="true" class="text-[10px] font-semibold">A</span>
+      </div>
+      <div aria-label="Row B" class="flex flex-col gap-1" role="row">
+       <span aria-hidden="true" class="text-[10px] font-semibold">B</span>
+       <button aria-label="Seat B1" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="B1"></button>
+       <button aria-disabled="true" aria-label="Seat B2" class="w-6 h-6 rounded bg-yellow-500 border border-yellow-600 cursor-not-allowed" disabled role="gridcell" type="button" value="B2"></button>
+       <button aria-disabled="true" aria-label="Seat B3" class="w-6 h-6 rounded bg-yellow-500 border border-yellow-600 cursor-not-allowed" disabled role="gridcell" type="button" value="B3"></button>
+       <button aria-disabled="true" aria-label="Seat B4" class="w-6 h-6 rounded bg-yellow-500 border border-yellow-600 cursor-not-allowed" disabled role="gridcell" type="button" value="B4"></button>
+       <button aria-label="Seat B5" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="B5"></button>
+       <span aria-hidden="true" class="text-[10px] font-semibold">B</span>
+      </div>
+      <div aria-label="Row C" class="flex flex-col gap-1" role="row">
+       <span aria-hidden="true" class="text-[10px] font-semibold">C</span>
+       <button aria-label="Seat C1" class="w-6 h-6 rounded bg-green-600 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="C1"></button>
+       <button aria-label="Seat C2" class="w-6 h-6 rounded bg-green-600 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="C2"></button>
+       <button aria-label="Seat C3" class="w-6 h-6 rounded bg-green-600 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="C3"></button>
+       <button aria-label="Seat C4" class="w-6 h-6 rounded bg-green-600 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="C4"></button>
+       <button aria-label="Seat C5" class="w-6 h-6 rounded bg-green-600 border border-green-700 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="C5"></button>
+       <span aria-hidden="true" class="text-[10px] font-semibold">C</span>
+      </div>
+      <div aria-label="Row D" class="flex flex-col gap-1" role="row">
+       <span aria-hidden="true" class="text-[10px] font-semibold">D</span>
+       <button aria-label="Seat D1" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="D1"></button>
+       <button aria-label="Seat D2" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="D2"></button>
+       <button aria-label="Seat D3" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="D3"></button>
+       <button aria-label="Seat D4" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="D4"></button>
+       <button aria-label="Seat D5" class="w-6 h-6 rounded bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-yellow-400" role="gridcell" tabindex="0" type="button" value="D5"></button>
+       <span aria-hidden="true" class="text-[10px] font-semibold">D</span>
+      </div>
+      <div aria-label="Row E" class="flex flex-col gap-1" role="row">
+       <span aria-hidden="true" class="text-[10px] font-semibold">E</span>
+       <button aria-disabled="true" aria-label="Seat E1" class="w-6 h-6 rounded bg-[#7a2a00] border border-[#7a2a00] cursor-not-allowed" disabled role="gridcell" type="button" value="E1"></button>
+       <button aria-disabled="true" aria-label="Seat E2" class="w-6 h-6 rounded bg-[#7a2a00] border border-[#7a2a00] cursor-not-allowed" disabled role="gridcell" type="button" value="E2"></button>
+       <button aria-disabled="true" aria-label="Seat E3" class="w-6 h-6 rounded bg-[#7a2a00] border border-[#7a2a00] cursor-not-allowed" disabled role="gridcell" type="button" value="E3"></button>
+       <button aria-disabled="true" aria-label="Seat E4" class="w-6 h-6 rounded bg-[#7a2a00] border border-[#7a2a00] cursor-not-allowed" disabled role="gridcell" type="button" value="E4"></button>
+       <button aria-disabled="true" aria-label="Seat E5" class="w-6 h-6 rounded bg-[#7a2a00] border border-[#7a2a00] cursor-not-allowed" disabled role="gridcell" type="button" value="E5"></button>
+       <span aria-hidden="true" class="text-[10px] font-semibold">E</span>
+      </div>
+     </div>
+     <!-- Selected seats input (readonly text) -->
+     <input aria-atomic="true" aria-live="polite" id="selectedSeats" name="selectedSeats" type="text" readonly class="mb-4 rounded-sm text-black px-3 py-2" placeholder="Selected seats will appear here" value=""/>
+     <!-- Price display as input -->
+     <div class="mb-6 text-white font-semibold text-lg text-center">
+      <label for="totalPriceInput" class="sr-only">Total Price</label>
+      <input id="totalPriceInput" name="totalPriceInput" type="text" readonly class="w-40 mx-auto text-center rounded-sm text-black px-3 py-2 font-semibold" value="Rs. 0.00" aria-live="polite" aria-atomic="true"/>
+     </div>
+     <!-- Submit button -->
+     <button aria-label="Book selected seats now" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-3 rounded transition focus:outline-none focus:ring-4 focus:ring-yellow-400" type="submit">
+      Book Now
+     </button>
+    </div>
+   </form>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 mt-8">
+   <div class="max-w-7xl mx-auto px-4 py-4 text-center text-gray-400 text-xs select-none">
+    © 2024 Tickets Booking Online. All rights reserved.
+   </div>
+  </footer>
+  <script>
+   // Seat selection logic with price calculation and input update
+    const seatButtons = document.querySelectorAll('button[type="button"]:not(:disabled)');
+    const selectedSeatsInput = document.getElementById('selectedSeats');
+    const totalPriceInput = document.getElementById('totalPriceInput');
+    const seatPrice = 100; // Rs.100 per seat
+    let selectedSeats = [];
+
+    function updatePrice() {
+      const total = selectedSeats.length * seatPrice;
+      totalPriceInput.value = `Rs. ${total.toFixed(2)}`;
+      selectedSeatsInput.value = selectedSeats.join(', ');
+    }
+
+    seatButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const seat = button.value;
+        if (selectedSeats.includes(seat)) {
+          // Deselect seat
+          selectedSeats = selectedSeats.filter(s => s !== seat);
+          button.classList.remove('bg-green-600', 'border-green-700');
+          button.classList.add('bg-gray-700', 'border-gray-600');
+          button.setAttribute('aria-pressed', 'false');
+        } else {
+          // Select seat
+          selectedSeats.push(seat);
+          button.classList.remove('bg-gray-700', 'border-gray-600');
+          button.classList.add('bg-green-600', 'border-green-700');
+          button.setAttribute('aria-pressed', 'true');
+        }
+        updatePrice();
+      });
+      // Initialize aria-pressed attribute
+      button.setAttribute('aria-pressed', 'false');
+    });
+
+    // Initialize price on page load
+    updatePrice();
+  </script>
+ </body>
+</html>

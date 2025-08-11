@@ -1,0 +1,96 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tickets Booking Online - Advertise With Us
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Roboto', sans-serif;
+    }
+  </style>
+ </head>
+ <body class="bg-[#1a1a1a] font-sans text-white flex flex-col min-h-screen">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content container -->
+  <main class="max-w-4xl mx-auto mt-6 px-4 flex-grow">
+   <h2 class="text-yellow-400 text-xl font-bold mb-6">
+    Advertise With Us
+   </h2>
+   <article class="bg-[#7a2a00] rounded-md p-6 shadow-lg mb-10">
+    <p class="text-gray-300 mb-4 leading-relaxed">
+     Reach thousands of movie lovers by advertising with Tickets Booking
+        Online. We offer a variety of advertising options including banner ads,
+        sponsored content, and promotional events to help you connect with your
+        target audience effectively.
+    </p>
+    <p class="text-gray-300 mb-4 leading-relaxed">
+     Our platform provides high visibility and engagement, ensuring your
+        brand gets noticed. Whether you want to promote a new movie, a special
+        event, or your business, we have the right solution for you.
+    </p>
+    <p class="text-gray-300 mb-4 leading-relaxed">
+     Contact us today to learn more about our advertising packages and
+        pricing.
+    </p>
+    <form action="/Advertisement" class="space-y-4 mt-6" id="inquiry-form" method="POST" novalidate="">
+     <div>
+      <label class="block text-yellow-400 font-semibold mb-1" for="message">
+       Message
+      </label>
+      <textarea aria-required="true" class="w-full rounded-sm px-3 py-2 text-black focus:outline-none focus:ring-2 focus:ring-yellow-400" id="message" name="message" required="" rows="4"></textarea>
+     </div>
+     <button class="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-6 py-2 rounded transition focus:outline-none focus:ring-2 focus:ring-yellow-400" type="submit">
+      Send Inquiry
+     </button>
+    </form>
+    <div id="formMessage" class="mt-4 text-center font-semibold"></div>
+   </article>
+   <section>
+    <h3 class="text-yellow-400 text-lg font-bold mb-4">
+     Recent Inquiries
+    </h3>
+    <ul class="space-y-6">
+      <%for(let Advertisement of Advertisements){%>
+     <li class="bg-[#7a2a00] rounded-md p-4 shadow-md">
+      <div class="flex items-center justify-between mb-2">
+       <div class="flex items-center space-x-4">
+        <div class="flex items-center justify-center h-12 w-12 rounded-full bg-yellow-500 text-black text-xl">
+         <i class="fas fa-user"></i>
+        </div>
+        <div>
+         <p class="font-semibold text-yellow-400">
+          <%=Advertisement.name%>
+         </p>
+         <p class="text-gray-300 text-sm flex items-center space-x-1">
+          <i class="fas fa-envelope text-yellow-400"></i>
+          <span> <%=Advertisement.email%></span>
+         </p>
+        </div>
+       </div>
+       <time class="text-gray-400 text-xs" datetime="2024-04-20T14:30:00Z"><%=new Date(Advertisement.date).toISOString().split('T')[0]%></time>
+      </div>
+      <p class="text-gray-300 leading-relaxed">
+        <%=Advertisement.message%>
+      </p>
+     </li>
+      <%}%>
+     
+    </ul>
+   </section>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-900 mt-8">
+   <div class="max-w-7xl mx-auto px-4 py-4 text-center text-gray-400 text-xs select-none">
+    © 2024 Tickets Booking Online. All rights reserved.
+   </div>
+  </footer>
+  
+ </body>
+</html>

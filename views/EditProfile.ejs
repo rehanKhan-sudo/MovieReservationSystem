@@ -1,0 +1,126 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit Profile Picture</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #1a1a1a;
+      color: white;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    main.container {
+      background: rgba(0, 0, 0, 0.7);
+      border-radius: 1rem;
+      padding: 1.5rem 2rem;
+      max-width: 320px;
+      width: 100%;
+      box-sizing: border-box;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      margin: 2rem auto;
+      flex-grow: 1;
+    }
+    main.container h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #fbbf24;
+      text-shadow: 0 0 8px #fbbf24aa;
+    }
+    main.container img {
+      width: 100px;
+      height: 100px;
+      border-radius: 9999px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      box-shadow: 0 0 12px #fbbf24aa;
+    }
+    main.container label {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: #fbbf24;
+      user-select: none;
+    }
+    main.container input[type="file"] {
+      width: 100%;
+      padding: 0.4rem;
+      border-radius: 0.5rem;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background-color: #4b2700;
+      color: white;
+      cursor: pointer;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+      transition: background-color 0.3s ease;
+      margin-bottom: 1rem;
+    }
+    main.container input[type="file"]:hover {
+      background-color: #7c3a00;
+    }
+    main.container button[type="submit"] {
+      width: 100%;
+      height: 2.75rem;
+      font-size: 1rem;
+      font-weight: 700;
+      background-color: #fbbf24;
+      color: #7c3a00;
+      border-radius: 1rem;
+      box-shadow: 0 6px 15px rgba(251, 191, 36, 0.7);
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+      border: none;
+      user-select: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 1rem;
+    }
+    main.container button[type="submit"]:hover {
+      background-color: #d97706;
+      box-shadow: 0 10px 25px rgba(217, 119, 6, 0.9);
+      transform: scale(1.05);
+    }
+    main.container button[type="submit"]:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.8);
+    }
+    
+  </style>
+</head>
+<body>
+  <%-include("Header.ejs")%>
+
+  <main class="container" role="main" aria-label="Edit Profile Picture">
+    <h2>Edit Profile Picture</h2>
+    <img src="<%=currUser.avatar.url%>" alt="Current Profile Picture" />
+    <form action="/Profile/Edit" method="POST" enctype="multipart/form-data">
+      <label for="avatar">Choose a new profile picture</label>
+      <input type="file" id="avatar" name="avatar" accept="image/*" required />
+      <button type="submit" aria-label="Upload new profile picture">Upload</button>
+    </form>
+  </main>
+
+  <footer class="bg-black border-t border-gray-800 text-gray-400 text-xs text-center py-3 mt-8">
+    &copy; 2024 Tickets Booking Online. All rights reserved.
+  </footer>
+</body>
+</html>

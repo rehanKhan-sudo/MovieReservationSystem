@@ -1,0 +1,110 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tickets Booking Online - Cinemas
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+ </head>
+ <body class="bg-[#1a1a1a] font-sans text-white min-h-screen flex flex-col">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content container -->
+  <main class="max-w-7xl mx-auto mt-6 px-4 flex-grow">
+   <h2 class="text-yellow-400 text-xl font-bold mb-6">
+    Cinemas
+   </h2>
+   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      IMAX Visakhapatnam
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Located in Visakhapatnam, IMAX offers an immersive movie experience with state-of-the-art sound and visuals.
+     </p>
+     <img alt="IMAX Visakhapatnam cinema interior with large screen and comfortable seating" class="w-full h-80 object-cover rounded-md mb-3" height="160" src="https://storage.googleapis.com/a1aa/image/adb5e5cc-7a45-4b4e-fd2f-3c520254ecb5.jpg" width="400"/>
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      PVR Cinemas Hyderabad
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      PVR Cinemas in Hyderabad offers premium screens and comfortable seating for the best movie experience.
+     </p>
+     <img alt="PVR Cinemas Hyderabad auditorium with red seats and large screen" class="w-full h-80 object-cover rounded-md mb-3" height="160" src="https://storage.googleapis.com/a1aa/image/20834662-b711-47dc-6ab9-71a4fd2ca83f.jpg" width="400"/>
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      INOX Chennai
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      INOX Chennai features multiple screens with the latest technology and a variety of snacks.
+     </p>
+     <img alt="INOX Chennai cinema hall with modern design and seating" class="w-full h-80 object-cover rounded-md mb-3" height="160" src="https://storage.googleapis.com/a1aa/image/501abc6e-94e1-41a1-41c6-1cca601c4a37.jpg" width="400"/>
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      Cinepolis Mumbai
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Cinepolis Mumbai offers luxury seating and Dolby Atmos sound for an exceptional movie experience.
+     </p>
+     <img alt="Cinepolis Mumbai cinema auditorium with plush seats and modern lighting" class="w-full h-80 object-cover rounded-md mb-3" height="320" src="https://storage.googleapis.com/a1aa/image/36a3da5d-5986-4fe3-ac97-ba02f90bf963.jpg" width="400"/>
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      Carnival Cinemas Delhi
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Carnival Cinemas in Delhi features multiple screens and a wide range of snacks and beverages.
+     </p>
+     <img alt="Carnival Cinemas Delhi modern cinema hall with red seats and large screen" class="w-full h-80 object-cover rounded-md mb-3" height="320" src="https://storage.googleapis.com/a1aa/image/7f6531a3-d0f6-4db2-62ef-99ab5263245f.jpg" width="400"/>
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      Sathyam Cinemas Chennai
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Sathyam Cinemas is known for its comfortable seating and excellent sound quality.
+     </p>
+     <img alt="Sathyam Cinemas Chennai interior with modern design and seating" class="w-full h-80 object-cover rounded-md mb-3" height="320" src="https://storage.googleapis.com/a1aa/image/b5b0c3e6-e607-433b-cebf-0ddb9b76228d.jpg" width="400"/>
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      CineMAX Bangalore
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      CineMAX Bangalore offers a premium movie experience with advanced projection technology.
+     </p>
+     <img alt="CineMAX Bangalore cinema hall with modern seating and screen" class="w-full h-80 object-cover rounded-md mb-3" height="320" src="https://storage.googleapis.com/a1aa/image/3abf29bd-8996-4f33-39fe-c5367a905d07.jpg" width="400"/>
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      Big Cinemas Kolkata
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Big Cinemas Kolkata features spacious auditoriums and a variety of food options.
+     </p>
+     <img alt="Big Cinemas Kolkata auditorium with red seats and large screen" class="w-full h-80 object-cover rounded-md mb-3" height="320" src="https://storage.googleapis.com/a1aa/image/6728f343-3d80-40c8-eab3-25bbe4028253.jpg" width="400"/>
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      Rajhans Cinemas Ahmedabad
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Rajhans Cinemas offers a cozy environment with modern amenities and excellent sound.
+     </p>
+     <img alt="Rajhans Cinemas Ahmedabad modern cinema hall with comfortable seating" class="w-full h-80 object-cover rounded-md mb-3" height="320" src="https://storage.googleapis.com/a1aa/image/c5f37f75-7653-44fe-f9e0-b8f4e08cca4a.jpg" width="400"/>
+    </article>
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 text-gray-400 text-xs text-center py-3 mt-8">
+   © 2024 Tickets Booking Online. All rights reserved.
+  </footer>
+  
+ </body>
+</html>

@@ -1,0 +1,56 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tickets Booking Online - Sign Up / Register
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+ </head>
+ <body class="bg-[#1a1a1a] font-sans text-white flex flex-col min-h-screen">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content -->
+  <main class="max-w-md mx-auto px-4 py-8 flex-grow">
+   <h2 class="text-3xl font-extrabold text-yellow-400 mb-6 text-center">
+    Sign Up / Register
+   </h2>
+   <form class="bg-[#7a2a00] rounded-md p-6 shadow-lg" action="/SignUp" method="POST">
+    <div class="mb-4">
+     <label class="block text-sm font-semibold mb-1" for="username">
+      Full Name
+     </label>
+     <input class="w-full rounded-sm px-3 py-2 text-black text-sm focus:outline-none" id="username" name="username" placeholder="Enter your full name" required="" type="text"/>
+    </div>
+    <div class="mb-4">
+     <label class="block text-sm font-semibold mb-1" for="email">
+      Email Address
+     </label>
+     <input class="w-full rounded-sm px-3 py-2 text-black text-sm focus:outline-none" id="email" name="email" placeholder="Enter your email" required="" type="email"/>
+    </div>
+    <div class="mb-4">
+     <label class="block text-sm font-semibold mb-1" for="password">
+      Password
+     </label>
+     <input class="w-full rounded-sm px-3 py-2 text-black text-sm focus:outline-none" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
+    </div>
+
+    <button class="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-2 rounded-sm transition" type="submit">
+     Register
+    </button>
+   </form>
+   <p class="mt-4 text-center text-[12px] text-gray-300">
+    Already have an account?
+    <a class="text-yellow-400 underline" href="/SignUp/SignIn">
+     Sign in here
+    </a>
+   </p>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-black border-t border-black text-gray-400 text-xs text-center py-3 mt-8">
+   © 2024 Tickets Booking Online. All rights reserved.
+  </footer>
+ </body>
+</html>

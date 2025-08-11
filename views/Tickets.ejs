@@ -1,0 +1,78 @@
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Tickets Booking Online - Your Tickets</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      font-family: "Roboto", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#1a1a1a] font-sans text-white flex flex-col min-h-screen">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content -->
+  <main class="max-w-5xl mx-auto mt-6 px-4 flex-grow">
+    <section
+      aria-label="Your booked tickets"
+      class="bg-[#7a2a00] rounded-md p-6 overflow-x-auto"
+    >
+      <h2 class="text-yellow-400 text-2xl font-bold mb-6 text-center">
+        <%=currUser.username%>, Your Tickets
+      </h2>
+      <div class="flex space-x-6 min-w-max">
+        <!-- Ticket 1 -->
+         <%for(let ticket of tickets){%>
+            <%if(ticket.user?.email===currUser.email){%>
+
+        <article
+          aria-label="Ticket for Finding Nemo 3D at IMAX Visakhapatnam on June 20, 2013 at 06:00 PM"
+          class="bg-black/80 rounded-md p-4 flex-shrink-0 w-72 flex flex-col md:items-center gap-4"
+          tabindex="0"
+        >
+          <img
+            alt="Finding Nemo 3D movie poster showing colorful underwater scene with clownfish and other sea creatures in vibrant 3D animation style"
+            class="w-full h-74 rounded-md object-cover"
+            height="176"
+            src="<%=ticket.movie.movieImage%>"
+            width="288"
+          />
+          <div class="flex flex-col justify-between flex-1 w-full">
+            <h3 class="text-yellow-400 text-xl font-semibold mb-1 text-center">
+              <%=ticket.movie.title%>
+            </h3>
+            <p class="text-gray-300 text-sm mb-1">Theater: <%=ticket.theater%></p>
+            <p class="text-gray-300 text-sm mb-1">Date: <%=new Date(ticket.showdate).toISOString().split('T')[0]%></p>
+            <p class="text-gray-300 text-sm mb-1">Time: <%=ticket.showtime%></p>
+            <p class="text-gray-300 text-sm mb-3">Seats: <%=ticket.selectedSeats%></p>
+            <div class="text-yellow-400 font-semibold text-lg text-center">
+              Total Price: Rs. <%=ticket.totalPriceInput%>
+            </div>
+          </div>
+        </article>
+        <%}}%>
+        <!-- Ticket 2 -->
+        
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 mt-8">
+    <div
+      class="max-w-7xl mx-auto px-4 py-4 text-center text-gray-400 text-xs select-none"
+    >
+      © 2024 Tickets Booking Online. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

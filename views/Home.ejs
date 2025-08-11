@@ -1,0 +1,69 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tickets Booking Online - Home
+  </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+ </head>
+ <body class="bg-[#1a1a1a] font-sans text-white">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+   <!-- Hero section -->
+   <section class="bg-gradient-to-r from-[#d25a00] via-[#d27f00] to-[#d25a00] rounded-md p-6 mb-8 flex flex-col md:flex-row items-center gap-6">
+    <div class="flex-1 text-white">
+     <h2 class="text-4xl font-extrabold mb-2">
+      Welcome to Tickets Booking Online
+     </h2>
+     <p class="text-lg font-semibold mb-4">
+      Book your movie tickets quickly and easily.
+     </p>
+     <a class="inline-block bg-black text-yellow-400 font-semibold px-5 py-2 rounded hover:bg-gray-900 transition" href="/Movies">
+      Book Now
+     </a>
+    </div>
+    <img alt="Cinema tickets and popcorn on a wooden table with a movie screen in background" class="w-full max-w-sm rounded-md shadow-lg" height="250" src="https://storage.googleapis.com/a1aa/image/99e3998a-6b3e-48af-a242-d1f98ae95667.jpg" width="400"/>
+   </section>
+   <!-- Featured Movies -->
+   <section>
+    <h3 class="text-yellow-400 text-xl font-bold mb-4">
+     Featured Movies
+    </h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+     <article class="bg-[#7a2a00] rounded-md overflow-hidden shadow-lg">
+      <img alt="Finding Nemo 3D movie poster with underwater scene and characters" class="w-full h-48 object-cover" height="192" src="https://storage.googleapis.com/a1aa/image/70547fb5-bc89-4089-7e6c-82419ff01ae7.jpg" width="320"/>
+      <div class="p-3 text-white text-sm font-semibold">
+       Finding Nemo 3D
+      </div>
+     </article>
+     <article class="bg-[#7a2a00] rounded-md overflow-hidden shadow-lg">
+      <img alt="Avengers Endgame movie poster with superheroes in action" class="w-full h-48 object-cover" height="192" src="https://storage.googleapis.com/a1aa/image/ed50513a-ad71-4eac-ab27-57f63d7dd1b4.jpg" width="320"/>
+      <div class="p-3 text-white text-sm font-semibold">
+       Avengers Endgame
+      </div>
+     </article>
+     <article class="bg-[#7a2a00] rounded-md overflow-hidden shadow-lg">
+      <img alt="The Lion King movie poster with animated lion character" class="w-full h-48 object-cover" height="192" src="https://storage.googleapis.com/a1aa/image/647369e3-f6df-45c7-46a6-d92f2840e6c2.jpg" width="320"/>
+      <div class="p-3 text-white text-sm font-semibold">
+       The Lion King
+      </div>
+     </article>
+     <article class="bg-[#7a2a00] rounded-md overflow-hidden shadow-lg">
+      <img alt="Star Wars movie poster with iconic characters and space background" class="w-full h-48 object-cover" height="192" src="https://storage.googleapis.com/a1aa/image/f6d78d14-4c51-444a-f587-cac2daec6473.jpg" width="320"/>
+      <div class="p-3 text-white text-sm font-semibold">
+       Star Wars
+      </div>
+     </article>
+    </div>
+   </section>
+  </main>
+  <!-- Footer note -->
+  <footer class="bg-black border-t border-gray-800 text-gray-400 text-xs text-center py-3 mt-8">
+   © 2024 Tickets Booking Online. All rights reserved.
+  </footer>
+ </body>
+</html>

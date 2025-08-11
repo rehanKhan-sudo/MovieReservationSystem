@@ -1,0 +1,57 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tickets Booking Online - Events &amp; Promos
+  </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+ </head>
+ <body class="bg-[#1a1a1a] font-sans text-white min-h-screen flex flex-col">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content container -->
+  <main class="max-w-7xl mx-auto mt-6 px-4 flex-grow">
+   <h2 class="text-yellow-400 text-xl font-bold mb-6">
+    Events &amp; Promos
+   </h2>
+   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      Summer Blockbuster Festival
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Enjoy discounted tickets and exclusive merchandise during our Summer Blockbuster Festival from June 1 to August 31.
+     </p>
+     <img alt="Summer Blockbuster Festival promotional poster with movie reels and summer theme" class="w-full h-80 object-cover rounded-md mb-3" height="260" src="https://storage.googleapis.com/a1aa/image/a1d8f1f8-4737-4b8f-a632-92b10f72f20d.jpg" width="400"/>
+     
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      Buy 1 Get 1 Free Tuesdays
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Every Tuesday, buy one ticket and get another free! Perfect for movie nights with friends or family.
+     </p>
+     <img alt="Buy 1 Get 1 Free Tuesdays promotional poster with popcorn and tickets" class="w-full h-80 object-cover rounded-md mb-3" height="160" src="https://storage.googleapis.com/a1aa/image/d8230987-44e1-468d-dd00-e92240ed9ad6.jpg" width="400"/>
+    
+    </article>
+    <article class="bg-[#7a2a00] rounded-md p-4 shadow-lg flex flex-col">
+     <h3 class="text-white font-semibold text-lg mb-2">
+      Student Discount Week
+     </h3>
+     <p class="text-sm text-gray-300 mb-3">
+      Students get 20% off all tickets during Student Discount Week. Valid student ID required.
+     </p>
+     <img alt="Student Discount Week promotional poster with graduation cap and movie tickets" class="w-full h-80 object-cover rounded-md mb-3" height="160" src="https://storage.googleapis.com/a1aa/image/a661ffdc-3ebc-4a9d-f7a7-6a49ac2fc16e.jpg" width="400"/>
+    
+    </article>
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 text-gray-400 text-xs text-center py-3 mt-8">
+   © 2024 Tickets Booking Online. All rights reserved.
+  </footer>
+ </body>
+</html>

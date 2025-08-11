@@ -1,0 +1,46 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Tickets Booking Online - Movies
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+ </head>
+ <body class="bg-[#1a1a1a] font-sans text-white flex flex-col min-h-screen">
+  <!-- Header with gradient background -->
+  <%-include("Header.ejs")%>
+  <!-- Main content container -->
+  <main class="max-w-7xl mx-auto mt-6 px-4 flex-grow">
+   <h2 class="text-yellow-400 text-xl font-bold mb-6">
+    Now Showing
+   </h2>
+   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+    <%for(let movie of movies){%>
+    <article class="bg-[#7a2a00] rounded-md overflow-hidden shadow-lg flex flex-col">
+     <img alt="<%=movie.title%>" height="256" src=" <%=movie.movieImage%>" width="320"/>
+     <div class="p-3 text-white text-sm font-semibold flex-1">
+      <%=movie.title%>
+     </div>
+     <div class="p-3">
+      <form action="/Movies/<%=movie._id%>">
+      <button class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-semibold py-2 rounded transition" >
+       Book Now
+      </button>
+      </form>`
+     </div>
+    </article>
+    <%}%>
+    
+   </div>
+  </main>
+  <!-- Footer -->
+  <footer class="bg-black border-t border-gray-800 mt-8">
+   <div class="max-w-7xl mx-auto px-4 py-4 text-center text-gray-400 text-xs select-none">
+    © 2024 Tickets Booking Online. All rights reserved.
+   </div>
+  </footer>
+ </body>
+</html>

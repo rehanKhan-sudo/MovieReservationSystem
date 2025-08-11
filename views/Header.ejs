@@ -1,0 +1,124 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Tickets Booking Online - Header</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+    rel="stylesheet"
+  />
+ </head>
+ <body class="bg-[#1a1a1a] font-sans text-white">
+  <!-- Header with gradient background -->
+  <header
+    class="w-full bg-gradient-to-r from-[#d25a00] via-[#d27f00] to-[#d25a00] border-b border-black"
+  >
+    <div
+      class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between px-4 py-3"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-center gap-0 sm:gap-1">
+        <h1 class="text-3xl font-extrabold text-white leading-none">Tickets</h1>
+        <p class="text-[14px] font-semibold text-black/80 sm:ml-1 -mt-1 sm:mt-0">
+          Booking online
+        </p>
+      </div>
+      <% if (!currUser) { %>
+      <div
+        class="flex items-center space-x-4 mt-3 sm:mt-0 text-xs text-yellow-400 font-semibold"
+      >
+        <a class="underline" href="/SignUp" tabindex="0">Sign up</a>
+        <span>/</span>
+        <a class="underline" href="/SignUp" tabindex="0">Register</a>
+      </div>
+      <% } else { %>
+      <div
+        class="flex items-center space-x-4 mt-3 sm:mt-0 text-xs text-yellow-400 font-semibold"
+      >
+        <span>Hi <span class="font-bold"><%= currUser.username || 'User' %></span>,</span>
+        <a
+          class="underline cursor-pointer"
+          href="/Logout"
+          tabindex="0"
+          >Logout</a
+        >
+        <a
+          href="/Profile"
+          class="flex items-center space-x-1 underline hover:text-yellow-300"
+          tabindex="0"
+          ><i class="fas fa-user-circle text-yellow-400 text-lg"></i
+          ><span>Profile</span></a
+        >
+      </div>
+      <% } %>
+    </div>
+    <!-- Navigation -->
+    <nav
+      class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap gap-1 bg-black/90 border-t border-black"
+      role="navigation"
+      aria-label="Primary"
+    >
+      <a
+        class="text-[11px] font-semibold bg-black text-white px-3 py-1 rounded-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/"
+        tabindex="0"
+        >HOME</a
+      >
+      <a
+        class="text-[11px] font-semibold bg-black text-white px-3 py-1 rounded-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/About"
+        tabindex="0"
+        >ABOUT</a
+      >
+      <a
+        class="text-[11px] font-semibold bg-black text-white px-3 py-1 rounded-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/Tickets"
+        tabindex="0"
+        >TICKETS</a
+      >
+      <a
+        class="text-[11px] font-semibold bg-black text-white px-3 py-1 rounded-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/Movies"
+        tabindex="0"
+        >MOVIES</a
+      >
+      <a
+        class="text-[11px] font-semibold bg-black text-white px-3 py-1 rounded-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/Cinemas"
+        tabindex="0"
+        >CINEMAS</a
+      >
+      <a
+        class="text-[11px] font-semibold bg-black text-white px-3 py-1 rounded-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/Trailers"
+        tabindex="0"
+        >TRAILERS</a
+      >
+      <a
+        class="text-[11px] font-semibold bg-black text-white px-3 py-1 rounded-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/Events"
+        tabindex="0"
+        >EVENTS &amp; PROMOS</a
+      >
+      <a
+        class="text-[11px] font-semibold bg-black text-white px-3 py-1 rounded-sm hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/Advertisement"
+        tabindex="0"
+        >ADVERTISE WITH US</a
+      >
+      <a
+        class="text-[11px] font-semibold bg-yellow-600 text-black px-3 py-1 rounded-sm focus:outline-none focus:ring-2 focus:ring-yellow-400"
+        href="/Contact"
+        tabindex="0"
+        >CONTACT US</a
+      >
+    </nav>
+  </header>
+ </body>
+</html>
+<h1 style=" color: #065f46; padding: 1rem 2rem; border-radius: 0.5rem; font-weight: 600; font-family: 'Inter', sans-serif; text-align: center;">
+      <%=error%>
+    </h1>
+<h1 style=" color: #e7edeb; padding: 1rem 2rem; border-radius: 0.5rem; font-weight: 600; font-family: 'Inter', sans-serif; text-align: center;">
+      <%=success%>
+    </h1>
